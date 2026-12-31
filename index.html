@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year Omryy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff8fb1;
+      --pink-soft: #ffb3c6;
+      --burgundy: #590d22;
+      --burgundy-deep: #2b0612;
+      --black: #090306;
+      --red-deep: #800f2f;
+      --gold: #f4d35e;
+      --cream: #fdf6ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #090306;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ========== الخلفية بالقلوب الطائرة الدافية ========== */
+    .floating-hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -60px;
+      color: rgba(255, 77, 109, 0.42);
+      filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.35));
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7) rotate(-10deg); opacity: 0; }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-118vh) scale(1.25) rotate(25deg); opacity: 0; }
+    }
+
+    /* ========== الشاشات ========== */
+    .screen {
+      display: none;
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ========== 1) شاشة الباسورد (كريسماس) ========== */
+    #password-screen {
+      background: radial-gradient(circle at top, #3d0919 0%, #1a040b 55%, #070204 100%);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .corner-bow {
+      position: fixed;
+      top: -6px;
+      font-size: 48px;
+      z-index: 5;
+      filter: drop-shadow(0 6px 12px rgba(200, 0, 40, 0.55));
+      user-select: none;
+    }
+    .corner-bow.left { left: 8px; transform: rotate(-18deg); }
+    .corner-bow.right { right: 8px; transform: rotate(18deg); }
+
+    .ribbon-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: repeating-linear-gradient(
+        45deg,
+        #a4133c,
+        #a4133c 14px,
+        #d90429 14px,
+        #d90429 28px
+      );
+      z-index: 4;
+      box-shadow: 0 2px 12px rgba(217, 4, 41, 0.6);
+    }
+
+    .christmas-tree-wrap {
+      margin-bottom: 14px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .tree-svg {
+      width: 150px;
+      height: 175px;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.65));
+    }
+
+    .ornament {
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+    .ornament:nth-child(even) { animation-delay: 0.7s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.75; filter: brightness(0.95); }
+      to { opacity: 1; filter: brightness(1.45) drop-shadow(0 0 6px #fff); }
+    }
+
+    .pw-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 5vw, 2.3rem);
+      color: #ffd6e0;
+      text-shadow: 0 0 18px rgba(255, 143, 177, 0.65);
+      min-height: 50px;
+      margin-bottom: 22px;
+      direction: ltr;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pw-word {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: wordReveal 0.6s forwards;
+    }
+
+    @keyframes wordReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pw-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 143, 177, 0.35);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 26px 22px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .pw-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #ffb3c6;
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 143, 177, 0.5);
+      background: rgba(15, 5, 10, 0.75);
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      direction: ltr;
+      transition: 0.25s;
+    }
+
+    .pw-input:focus {
+      border-color: #ff8fb1;
+      box-shadow: 0 0 16px rgba(255, 143, 177, 0.45);
+    }
+
+    .pw-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #a4133c, #590d22);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(164, 19, 60, 0.45);
+    }
+    .pw-btn:active { transform: scale(0.97); }
+
+    .pw-error {
+      margin-top: 10px;
+      color: #ff758f;
+      font-size: 0.9rem;
+      min-height: 20px;
+    }
+
+    /* ========== 2) شاشة الألعاب النارية الحقيقية ========== */
+    #fireworks-screen {
+      background: #040105;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .fw-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.9rem, 6vw, 3.2rem);
+      color: #ffe5ec;
+      text-shadow: 0 0 28px rgba(255, 77, 109, 0.9);
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ========== 3) شاشة السؤال ========== */
+    #question-screen {
+      background: linear-gradient(180deg, #1d040c 0%, #3d0919 50%, #120207 100%);
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .q-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 143, 177, 0.35);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 26px 20px;
+      width: 100%;
+      max-width: 410px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qContent {
+      width: 100%;
+    }
+
+    .q-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 5vw, 1.85rem);
+      color: #ffd6e0;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+
+    .q-sub-warn {
+      color: #ff4d6d;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .q-btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .q-btn {
+      flex: 1;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .q-btn.yes {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.45);
+    }
+    .q-btn.no {
+      background: #2b0612;
+      color: #ffb3c6;
+      border: 1.5px solid #a4133c;
+    }
+    .q-btn:active { transform: scale(0.95); }
+
+    .sticker-area {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .sticker-video {
+      width: 190px;
+      max-width: 75%;
+      height: auto;
+      border-radius: 16px;
+      border: 2px solid #ff8fb1;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      background: #000;
+    }
+
+    .sticker-img {
+      width: 220px;
+      max-width: 82%;
+      height: auto;
+      border-radius: 16px;
+      border: 2px solid #ff8fb1;
+      object-fit: contain;
+    }
+
+    .q-feedback {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: #ffe5ec;
+      font-weight: 700;
+    }
+
+    /* ========== 4) الصفحة الرئيسية الطويلة ========== */
+    #main-screen {
+      display: none;
+      background: linear-gradient(
+        180deg,
+        #ff8fb1 0%,
+        #a4133c 18%,
+        #590d22 38%,
+        #1a040b 58%,
+        #4a0a1a 78%,
+        #2b0612 100%
+      );
+      padding: 40px 16px 80px;
+      flex-direction: column;
+      align-items: center;
+      gap: 46px;
+    }
+    #main-screen.active {
+      display: flex;
+    }
+
+    .section-wrap {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* العداد الرومانسي */
+    .counter-title {
+      font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .counter-box {
+      background: rgba(9, 3, 6, 0.55);
+      border: 1.5px solid rgba(255, 179, 198, 0.45);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 14px 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+
+    .counter-num {
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      font-weight: 800;
+      color: #ffd6e0;
+      line-height: 1.1;
+    }
+
+    .counter-label {
+      font-size: 0.85rem;
+      color: #ffb3c6;
+      margin-top: 4px;
+    }
+
+    /* ========== شكل ظرف بريد كلاسيكي مختوم بالشمع ========== */
+    .envelope-container {
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .mail-envelope {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #e9d6bb;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .mail-envelope:hover {
+      transform: translateY(-4px);
+    }
+
+    /* طيات الظرف الجانبية والسفلية */
+    .env-left {
+      position: absolute;
+      inset: 0;
+      background: #e0c8a8;
+      clip-path: polygon(0 0, 50% 54%, 0 100%);
+      z-index: 2;
+    }
+
+    .env-right {
+      position: absolute;
+      inset: 0;
+      background: #dec3a0;
+      clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+      z-index: 2;
+    }
+
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+      background: #ead7bc;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 3;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    /* لسان الظرف المثلث من فوق */
+    .env-flap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f5e6cf 0%, #dfc4a1 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      z-index: 4;
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22));
+      transition: transform 0.5s ease;
+      transform-origin: top center;
+    }
+
+    .mail-envelope.opened .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* الختم الشمعي في المنتصف */
+    .wax-seal {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #a4133c, #590d22 70%, #2b0612 100%);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.55), inset 0 2px 6px rgba(255,255,255,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      color: #ffd6e0;
+      font-weight: 700;
+      border: 3px solid rgba(255, 179, 198, 0.25);
+      z-index: 5;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .mail-envelope.opened .wax-seal {
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0.35;
+    }
+
+    .wax-seal.love-seal {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+    }
+
+    .wax-seal.german-seal {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      background: radial-gradient(circle at 30% 30%, #d90429, #8d0801 70%, #3d0000 100%);
+    }
+
+    .wax-seal.arabic-seal {
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+
+    .letter-paper {
+      display: none;
+      background: #fdf6ec;
+      color: #2b0612;
+      border-radius: 14px;
+      padding: 24px 20px;
+      margin-top: 14px;
+      text-align: right;
+      line-height: 2;
+      font-family: 'Amiri', serif;
+      font-size: 1.22rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      border: 1.5px solid #d4b895;
+      white-space: pre-line;
+      animation: fadeOpen 0.45s ease;
+    }
+    .letter-paper.open { display: block; }
+
+    @keyframes fadeOpen {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* كروت الصور والفيديوهات القابلة للسحب */
+    .deck-hint {
+      font-size: 0.9rem;
+      color: #ffd6e0;
+      opacity: 0.9;
+    }
+
+    .card-deck {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 410px;
+      margin: 8px auto 0;
+      touch-action: pan-y;
+    }
+
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      background: #1a040b;
+      border: 2px solid rgba(255, 179, 198, 0.55);
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .deck-card:active { cursor: grabbing; }
+
+    .deck-media-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #0d0205;
+    }
+
+    .deck-media-wrap img,
+    .deck-media-wrap video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      pointer-events: auto;
+    }
+
+    .deck-caption {
+      width: 100%;
+      margin-top: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffe5ec;
+      text-align: center;
+      line-height: 1.5;
+      padding: 0 4px;
+    }
+
+    .deck-controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .deck-btn {
+      background: rgba(255, 143, 177, 0.2);
+      border: 1px solid rgba(255, 143, 177, 0.55);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .mid-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffe5ec;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .english-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 4.5vw, 1.55rem);
+      color: #ffd6e0;
+      text-align: center;
+      direction: ltr;
+      line-height: 1.6;
+      padding: 0 10px;
+      text-shadow: 0 2px 14px rgba(255, 77, 109, 0.5);
+    }
+
+    .newyear-divider {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: #ffb3c6;
+      direction: ltr;
+      margin-top: 10px;
+      text-shadow: 0 0 18px rgba(255, 143, 177, 0.65);
+    }
+
+    .final-video-wrap {
+      width: 100%;
+      max-width: 460px;
+      background: #0d0205;
+      border: 2px solid rgba(255, 179, 198, 0.45);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+    }
+
+    .final-video-wrap video {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- قلوب طائرة في الخلفية -->
+  <div class="floating-hearts-bg" id="heartsBg"></div>
+
+  <!-- ملفات الصوت -->
+  <audio id="questionSong" src="question_song.mp3" loop preload="auto"></audio>
+  <audio id="mainSong" src="main_song.mp3" loop preload="auto"></audio>
+
+  <!-- 1) شاشة الباسورد -->
+  <section id="password-screen" class="screen active">
+    <div class="ribbon-top"></div>
+    <div class="corner-bow left">🎀</div>
+    <div class="corner-bow right">🎀</div>
+
+    <div class="christmas-tree-wrap">
+      <svg class="tree-svg" viewBox="0 0 160 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="80,6 85,20 100,20 88,29 92,43 80,34 68,43 72,29 60,20 75,20" fill="#ffd166"/>
+        <rect x="68" y="156" width="24" height="26" rx="4" fill="#5c3a21"/>
+        <polygon points="80,26 42,80 118,80" fill="#1b4332"/>
+        <polygon points="80,58 30,120 130,120" fill="#2d6a4f"/>
+        <polygon points="80,92 16,162 144,162" fill="#1b4332"/>
+        <circle class="ornament" cx="68" cy="65" r="5" fill="#ff4d6d"/>
+        <circle class="ornament" cx="95" cy="70" r="5" fill="#ffd166"/>
+        <circle class="ornament" cx="55" cy="105" r="6" fill="#ff8fb1"/>
+        <circle class="ornament" cx="82" cy="98" r="6" fill="#d90429"/>
+        <circle class="ornament" cx="108" cy="110" r="5.5" fill="#ffd166"/>
+        <circle class="ornament" cx="44" cy="145" r="6.5" fill="#d90429"/>
+        <circle class="ornament" cx="72" cy="138" r="6" fill="#ffd166"/>
+        <circle class="ornament" cx="100" cy="148" r="6.5" fill="#ff4d6d"/>
+        <circle class="ornament" cx="122" cy="142" r="5.5" fill="#ffb3c6"/>
+      </svg>
+    </div>
+
+    <div class="pw-title" id="pwTitle"></div>
+
+    <div class="pw-card">
+      <div class="pw-label">For Albyy🫂🫂🫂♥️</div>
+      <input type="password" id="pwInput" class="pw-input" autocomplete="off" />
+      <button class="pw-btn" onclick="checkPassword()">Open</button>
+      <div class="pw-error" id="pwError"></div>
+    </div>
+  </section>
+
+  <!-- 2) شاشة الألعاب النارية الحقيقية -->
+  <section id="fireworks-screen" class="screen">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="fw-text">Happy New Year Omryy 🎆♥️</div>
+  </section>
+
+  <!-- 3) شاشة السؤال -->
+  <section id="question-screen" class="screen">
+    <div class="q-box">
+      <!-- محتوى السؤال -->
+      <div id="qContent">
+        <div class="q-title" id="qTitle">😠Are You Love Me or No</div>
+        <div class="q-sub-warn" id="qWarn" style="display:none;">جاوب 😠🔪</div>
+        <div class="q-btns" id="qBtns">
+          <button class="q-btn yes" onclick="answerYes()">Yes</button>
+          <button class="q-btn no" onclick="answerNo()">No</button>
+        </div>
+      </div>
+
+      <!-- مكان عرض الاستيكر/الفيديو/الصورة لوحدهم -->
+      <div class="sticker-area" id="stickerArea"></div>
+    </div>
+  </section>
+
+  <!-- 4) الصفحة الرئيسية الطويلة -->
+  <section id="main-screen" class="screen">
+
+    <!-- العداد الرومانسي -->
+    <div class="section-wrap">
+      <div class="counter-title">من 15/9 ولآخر العمر ان شاء الله🫂♾️</div>
+      <div class="counter-grid">
+        <div class="counter-box"><div class="counter-num" id="cYears">0</div><div class="counter-label">سنة</div></div>
+        <div class="counter-box"><div class="counter-num" id="cMonths">0</div><div class="counter-label">شهر</div></div>
+        <div class="counter-box"><div class="counter-num" id="cDays">0</div><div class="counter-label">يوم</div></div>
+        <div class="counter-box"><div class="counter-num" id="cHours">0</div><div class="counter-label">ساعة</div></div>
+        <div class="counter-box"><div class="counter-num" id="cMinutes">0</div><div class="counter-label">دقيقة</div></div>
+        <div class="counter-box"><div class="counter-num" id="cSeconds">0</div><div class="counter-label">ثانية</div></div>
+      </div>
+    </div>
+
+    <!-- الظرف الأول: Love -->
+    <div class="section-wrap">
+      <div class="envelope-container">
+        <div class="mail-envelope" onclick="toggleLetter(this, 'letter1')">
+          <div class="env-left"></div>
+          <div class="env-right"></div>
+          <div class="env-bottom"></div>
+          <div class="env-flap"></div>
+          <div class="wax-seal love-seal">Love</div>
+        </div>
+        <div class="letter-paper" id="letter1">بسم الله وكان ي مكان واشهد ي زمان😂🫂 بدايه كلام اجمل عشاق 15\9\2025 التاريخ ده كان بدايه لفرح وزعل وخناق وتصالح وذكريات مش هتكرر تاني مع رفيق عمرييي وحب حياتي ورفيق دربي ان شاء الله Kooty🥺🫂كنت سجلتك اسامي كتير 😂اول اسم Dareen Ayman بعدين خليته Dareen بس وبعدها لما قربنا من بعض شويه كتبتك Dodaaa  وبعدين غيرته ل Doodsh عشان انت كنت بتحب الاسم ده 🌚🥰🫂وبعدها انت كنت حاططلي ايموجي وقولتلي انا حطالك وانت مش حاططلي 😂حططلك ورد وكتبتك Dodaaa🌹🌹 قولتيلي الورد ده بحسه بتاع المدرسين😂غيرته ل Dodaaa🍓♥️حططتلك فراوله 😂🫂🫂
+وبعدين يوم 17\1😞😞سبنا بعض وخليتك كدا Dodaaa❤️‍🩹🍓وفي كل اسم ليك معايا صور كنت باخدها اسكرين 😂😂🌚🌚🌚وبعدها 27\3 رجعنا وسميتك My rose🍓♥️بس غيرتها في نفس اليوم ل الاسم الاجمل الذي اود ان يبقي محفور في قلبيي لاخر العمر My ę Flower🍓♥️ ربنا يديمك في حياتي بخير وصحه يعمري ويشفيك ويبعد عنك كل وحش يروح قلبي 🫂🫂🫂🫂🫂🫂🫂🫂بحبك
+الكون عيناك لا شمس ولا قمر وَالرَّوْضَ خَدَاكِ لَا غَضَن ُ وَلَا ثمر
+
+وَأَنتِ فِي دوحة الأحلامِ أَغنية يَشْدُو بها الحب لا نَايَ وَلَا وَتَر🤷‍♂️🫂🫂🫂🥰🥰🥰🥰🥰</div>
+      </div>
+    </div>
+
+    <!-- كروت صور الأسماء -->
+    <div class="section-wrap">
+      <div class="deck-hint">اسحبي الكارت على جنب عشان تشوفي اللي بعده ♥️</div>
+      <div class="card-deck" id="namesDeck"></div>
+      <div class="deck-controls">
+        <button class="deck-btn" onclick="nextCard('namesDeck')">التالي ⬅️</button>
+      </div>
+    </div>
+
+    <!-- كروت ذكريات الصحاب -->
+    <div class="section-wrap">
+      <div class="mid-heading">شويه ذكريات بينا واحنا صحاب🥰🥹😂</div>
+      <div class="card-deck" id="memoriesDeck"></div>
+      <div class="deck-controls">
+        <button class="deck-btn" onclick="nextCard('memoriesDeck')">التالي ⬅️</button>
+      </div>
+    </div>
+
+    <!-- الظرف الثاني: Ich Leba Dich -->
+    <div class="section-wrap">
+      <div class="envelope-container">
+        <div class="mail-envelope" onclick="toggleLetter(this, 'letter2')">
+          <div class="env-left"></div>
+          <div class="env-right"></div>
+          <div class="env-bottom"></div>
+          <div class="env-flap"></div>
+          <div class="wax-seal german-seal">Ich Leba Dich</div>
+        </div>
+        <div class="letter-paper" id="letter2">وفي  28\3\2026 الساعه الواحده ودقيقه بعد منتصف الليل😂🫂وقد نطقت بحبك وكانت هذه اول مره ابوح بحبي لشخص وكنت انت هذا الشخص حبي الاول والوحيد والاخير وزوجتي ان شاء الله 🫂🫂🫂🫂تهت بوصفك فقد بلغت حسناً فَتَبَعثرت أشعاري و كل كلماتي فلا قَولِى استقام مقاماً ولا ركنا وكيف يحسن النظم بلا كلمات فليس من عرفٍأن أشعر في غيرك غزَلَا بَلْ كَيف يُدَرَكَ الْقَلم بحضرة المُنيفات🥺🫂🫂🫂بحبك يكوتييييي متزعلش مني من كل مره زعلتك فيها حقك عليا بس اوعدك اني هصلح كل حاجه ان شاء الله😞🫂🫂متعرفش انا بحبك قد ايه والله مستعد اديك حياتي وروحي عشان بس انت تعيش كويس 🥺🫂🫂ربنا يخليك لسا ي قطتي وميحرمنيش منك واشوفك اسعد واحده في الدنيا كلها ي بطتي ان شاء الله يارب بحبككككككك يعمريييي🫂🫂🫂🫂🫂🫂🫂🫂</div>
+      </div>
+    </div>
+
+    <!-- كروت الميكس -->
+    <div class="section-wrap">
+      <div class="card-deck" id="mixDeck"></div>
+      <div class="deck-controls">
+        <button class="deck-btn" onclick="nextCard('mixDeck')">التالي ⬅️</button>
+      </div>
+    </div>
+
+    <!-- العبارة الإنجليزية -->
+    <div class="section-wrap">
+      <div class="english-quote">"Feast your eyes, for you are looking at the fairest of princesses."</div>
+    </div>
+
+    <!-- كروت صور الأميرة -->
+    <div class="section-wrap">
+      <div class="card-deck" id="herDeck"></div>
+      <div class="deck-controls">
+        <button class="deck-btn" onclick="nextCard('herDeck')">التالي ⬅️</button>
+      </div>
+    </div>
+
+    <!-- عنوان السنة الجديدة + الظرف الثالث -->
+    <div class="section-wrap">
+      <div class="newyear-divider">Habby New Year Ya Rooh Alby🥺🫂</div>
+      <div class="envelope-container">
+        <div class="mail-envelope" onclick="toggleLetter(this, 'letter3')">
+          <div class="env-left"></div>
+          <div class="env-right"></div>
+          <div class="env-bottom"></div>
+          <div class="env-flap"></div>
+          <div class="wax-seal arabic-seal">سنه جديده<br>وياك</div>
+        </div>
+        <div class="letter-paper" id="letter3">كل سنه وانت طيب يعمري كل سنه وانت طيب يروح قلبييي كل سنه وانت بصحه وبخير والى الله اقرب يحبيب روحي🫂🫂 سنه جديده داخلينها مع بعض وانت اقرب حد ليا وانت اعز شخص عل قلبي نور عيني وروح قلبي وهديه ربنا ليا سنه جديده هتبدأ وانا بتمنى ليك فيها ربنا يقدملك كل ما هو خير ويبعد عنك كل حاجه وحشه واي حاجه بتأذيك يحبيب قلبييي🫂🫂🫂🫂مش متخيل عشنا مع بعض سنه عرفنا بعض فيها عشنا كل حاجه مع بعض وادي سنه جديده داخلينها مع بعض من بدايتها نعيش لحظات جديده بينا ونعمل ذكريات اكتر ونفضل اقرب اتنين لبعض ويارب تكون اول بدايه سنه لسنين كتير جايه انت معايا فيها حبيبي وروحي وقلبي ووطني وكل حاجه بحبها ومش عايز غيرها في الدنيا انت عمرييي الجاي كله ان شاء الله🫂🫂🫂
+فما أجمل العام إن أتى وأنت فيه وما أحلى البدايات حين تكونين معي سأدخل العام الجديد بقلبِ عاشقٍ يرى في وجودك كل ما يتمناه فلا أريد من الأيام وعدا كبيرا سوى أن تظلي بقربي في كل يوم جديد وإن سألوني عن أمنيتي عند بداية عامي سأقول : أن أبدأه بك وأن أمضيه معك. سيدي القاضي لم أطلب من العام أن يمنحني حبًا بل تمنيت أن تبقى أجمل أقداري معي عام جديد وباقي الضهر كله امرآتي وحبيبتي وعزيزتي وجميلتي واعز ما املك🫂🫂🫂اسأل الله العزيز ان يجعلك فرحتا مطمئنتا محققه لكل ما تتمنيه يروح قلبي يارب 🫂🫂🫂ربنا يوفقك يارب واشوفك احلا دكتوره في الدنيا كلها ينور قلبي 🫂🫂🫂🫂🫂
+سَأَبْدَأ عامِي وَأَنْتِ اخْتِيارِي وَأَحْمَدُ رَبَّي عَلَى حُسْنِ أَقْدَارِي وَمُنْذُ عَرَفْتُكِ صَارَتْ حَيَاتِي أَجْمَلَ مِمَّا رَسَمْتُ بِافْكَارِي وَأَصْبَحْتِ فِي كُلِّ يَوْمٍ حِكَايةً تُضِيءُ بِحُبَّكَ لَيْلِي وَنَهَارِي وَإِن كان لي في العامِ أَمْنِيَةً أَرَاكِ سَعِيدَةً فِي كُلِّ أَعْمَارِي فَلَا أُرِيدُ مِنَ الْأَعْوَامِ شَيْئًا سِوَى أَنْ تَظَلَّي أَجْمَلَ أَقْدَارِي♥️♥️♥️🫂🫂🫂ومنفسيش في حاجه قد اما اشوفك كويس وبخير يحبيبي يارب 🫂🫂🫂🫂🫂كل سنه وانت بخير ي قلبي وكل سنه وانت معايا وكل سنه ونحن الى الله اقرب ي حبيب قلبي 🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂</div>
+      </div>
+    </div>
+
+    <!-- الفيديو الختامي لوحده بدون عنوان -->
+    <div class="section-wrap">
+      <div class="final-video-wrap">
+        <video class="managed-video" src="final_video.mp4" controls playsinline></video>
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    /* ========== قلوب طائرة في الخلفية ========== */
+    const heartsBg = document.getElementById('heartsBg');
+    const heartSymbols = ['❤️', '♥️', '💗', '💖', '💕', '🫂'];
+    for (let i = 0; i < 32; i++) {
+      const span = document.createElement('span');
+      span.className = 'bg-heart';
+      span.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      span.style.left = Math.random() * 100 + '%';
+      span.style.fontSize = (16 + Math.random() * 24) + 'px';
+      span.style.animationDuration = (8 + Math.random() * 12) + 's';
+      span.style.animationDelay = (Math.random() * 10) + 's';
+      heartsBg.appendChild(span);
+    }
+
+    /* ========== ظهور عنوان الباسورد كلمة كلمة ========== */
+    const titleWords = ['Habby', 'new', 'year', 'Omryy🥺🫂'];
+    const pwTitle = document.getElementById('pwTitle');
+    titleWords.forEach((word, idx) => {
+      const s = document.createElement('span');
+      s.className = 'pw-word';
+      s.textContent = word;
+      s.style.animationDelay = (idx * 0.45) + 's';
+      pwTitle.appendChild(s);
+    });
+
+    /* ========== التنقل بين الشاشات ========== */
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ========== التحقق من الباسورد ========== */
+    function checkPassword() {
+      const val = document.getElementById('pwInput').value.trim();
+      const err = document.getElementById('pwError');
+      if (val === 'Love dodo forever') {
+        err.textContent = '';
+        startFireworksShow();
+      } else {
+        err.textContent = 'حاولي تاني يروحي 🥺';
+      }
+    }
+
+    document.getElementById('pwInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPassword();
+    });
+
+    /* ========== صوت الصواريخ ========== */
+    function playFireworkBoom() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const bufferSize = ctx.sampleRate * 0.35;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.08));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 750;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.4, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    /* ========== ألعاب نارية حقيقية بـ Canvas ========== */
+    let fwAnimId = null;
+    function startFireworksShow() {
+      showScreen('fireworks-screen');
+      const canvas = document.getElementById('fireworksCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const rockets = [];
+      const particles = [];
+      const colors = ['#ff4d6d', '#ffb3c6', '#ffd166', '#ff8fb1', '#ffffff', '#ff006e', '#fb5607'];
+
+      function launchRocket() {
+        rockets.push({
+          x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+          y: canvas.height,
+          vx: (Math.random() - 0.5) * 2.5,
+          vy: -(Math.random() * 4 + 9),
+          targetY: Math.random() * canvas.height * 0.4 + canvas.height * 0.12,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      function explode(x, y, color) {
+        playFireworkBoom();
+        const count = 85;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.15;
+          const speed = Math.random() * 5 + 1.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: Math.random() * 0.016 + 0.012,
+            color: Math.random() > 0.3 ? color : '#fff'
+          });
+        }
+      }
+
+      const startTime = Date.now();
+      const duration = 6000;
+      let lastLaunch = 0;
+
+      function loop() {
+        ctx.fillStyle = 'rgba(4, 1, 5, 0.22)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const now = Date.now();
+        if (now - lastLaunch > 550 && now - startTime < duration - 800) {
+          launchRocket();
+          lastLaunch = now;
+        }
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.x += r.vx;
+          r.y += r.vy;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+          ctx.fillStyle = '#fff';
+          ctx.fill();
+
+          if (r.y <= r.targetY) {
+            explode(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06; // جاذبية
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (now - startTime < duration) {
+          fwAnimId = requestAnimationFrame(loop);
+        } else {
+          cancelAnimationFrame(fwAnimId);
+          showScreen('question-screen');
+          document.getElementById('questionSong').play().catch(() => {});
+        }
+      }
+
+      launchRocket();
+      loop();
+    }
+
+    /* ========== إدارة الأغنية مع أي فيديو ========== */
+   function bindVideoAudioControl(videoEl, songEl) {
+  let songWasPlaying = false;
+  let resumeTimer = null;
+
+  const pauseSongForVideo = () => {
+    clearTimeout(resumeTimer);
+    if (songEl && !songEl.paused) {
+      songWasPlaying = true;
+      songEl.pause();
+    }
+  };
+
+  const resumeSongAfterVideo = () => {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      const anyPlaying = Array.from(document.querySelectorAll('video'))
+        .some(v => v !== videoEl && !v.paused && !v.ended);
+
+      if (!anyPlaying && songWasPlaying && songEl && songEl.paused) {
+        songWasPlaying = false;
+        songEl.play().catch(() => {});
+      }
+    }, 250);
+  };
+
+  videoEl.addEventListener('play', pauseSongForVideo);
+  videoEl.addEventListener('pause', resumeSongAfterVideo);
+  videoEl.addEventListener('ended', resumeSongAfterVideo);
+}
+
+    /* ========== تفاعل شاشة السؤال ========== */
+    let noCount = 0;
+    function showQuestionAgain(showWarn = false) {
+      const area = document.getElementById('stickerArea');
+      const qContent = document.getElementById('qContent');
+      area.style.display = 'none';
+      area.innerHTML = '';
+      qContent.style.display = 'block';
+      document.getElementById('qWarn').style.display = showWarn ? 'block' : 'none';
+    }
+function playStickerVideo(src, captionText, afterEndedFn) {
+  const area = document.getElementById('stickerArea');
+  const qContent = document.getElementById('qContent');
+  let finished = false;
+
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    setTimeout(afterEndedFn, 600);
+  };
+
+  qContent.style.display = 'none';
+  area.style.display = 'flex';
+  area.innerHTML = `
+    <video class="sticker-video" src="${src}" autoplay muted playsinline preload="auto"></video>
+    ${captionText ? `<div class="q-feedback">${captionText}</div>` : ''}
+  `;
+
+  const vid = area.querySelector('video');
+  vid.load();
+  vid.play().catch(() => {});
+
+  // لو الموبايل اشتغل معاه الفيديو يكمل أول ما يخلص
+  vid.onended = done;
+  // لو الموبايل رفض/علق وما شغلش الفريم، يكمل غصب بعد 3.5 ثواني بدل ما يعلق
+  const timer = setTimeout(done, 3500);
+}
+    
+
+    function answerNo() {
+      noCount++;
+      if (noCount === 1) {
+        playStickerVideo('slap1.mp4', '', () => {
+          showQuestionAgain(false);
+        });
+      } else if (noCount === 2) {
+        playStickerVideo('slap2.mp4', 'شكلي هقتل حد النهارده باين😡', () => {
+          showQuestionAgain(false);
+        });
+      } else {
+        playStickerVideo('slap3.mp4', 'بسم الله نقتل انت الي جنيت عل نفسك 😂🫂', () => {
+          const area = document.getElementById('stickerArea');
+          area.innerHTML = `<img class="sticker-img" src="warning_img.jpg" alt="" />`;
+          setTimeout(() => {
+            showQuestionAgain(true); // يظهر السؤال وتحته جاوب 😠🔪
+          }, 2800);
+        });
+      }
+    }
+
+    function answerYes() {
+      const area = document.getElementById('stickerArea');
+      const qContent = document.getElementById('qContent');
+      qContent.style.display = 'none';
+      area.style.display = 'flex';
+      area.innerHTML = `
+        <div class="q-feedback" style="font-size:1.18rem; color:#ffd6e0;">
+          ناس تخاف متختشيش😤 كنت عارف يروحي 🥰🫂<br>انا بحبك اكتر بكتير 🥰😂🫂
+        </div>
+      `;
+      setTimeout(() => {
+        const qSong = document.getElementById('questionSong');
+        qSong.pause();
+        const mainSong = document.getElementById('mainSong');
+        mainSong.play().catch(() => {});
+        showScreen('main-screen');
+      }, 2800);
+    }
+
+    /* ========== العداد الرومانسي من 15/9/2025 ========== */
+    const startDate = new Date(2025, 8, 15, 0, 0, 0);
+    function updateCounter() {
+      const now = new Date();
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+      let hours = now.getHours() - startDate.getHours();
+      let minutes = now.getMinutes() - startDate.getMinutes();
+      let seconds = now.getSeconds() - startDate.getSeconds();
+
+      if (seconds < 0) { seconds += 60; minutes--; }
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
+      if (days < 0) {
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+        months--;
+      }
+      if (months < 0) { months += 12; years--; }
+
+      document.getElementById('cYears').textContent = years;
+      document.getElementById('cMonths').textContent = months;
+      document.getElementById('cDays').textContent = days;
+      document.getElementById('cHours').textContent = hours;
+      document.getElementById('cMinutes').textContent = minutes;
+      document.getElementById('cSeconds').textContent = seconds;
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    /* ========== فتح وإغلاق الأظرف ========== */
+    function toggleLetter(envEl, letterId) {
+      envEl.classList.toggle('opened');
+      document.getElementById(letterId).classList.toggle('open');
+    }
+
+    /* ========== بيانات الكروت ========== */
+    const decksData = {
+      namesDeck: [
+        { type: 'img', src: 'name1.jpg', caption: 'هنا لما سميتك Dareen Ayman' },
+        { type: 'img', src: 'name2.jpg', caption: 'هنا لما سميتك Dodaaa' },
+        { type: 'img', src: 'name3.jpg', caption: 'هنا لما سميتك dodsh' },
+        { type: 'img', src: 'name4.jpg', caption: 'هنا لما سميتك dooda🍓♥️' },
+        { type: 'img', src: 'name5.jpg', caption: 'هنا لما سميتك dooda❤️‍🩹🍓' }
+      ],
+      memoriesDeck: [
+        { type: 'img', src: 'mem1.jpg', caption: 'اول ضحك بينا' },
+        { type: 'img', src: 'mem2.jpg', caption: 'اول سهره بينا لغيت الساعه اربعه😂🫂' },
+        { type: 'img', src: 'mem3.jpg', caption: 'اول يوم لدودي في الثانوي🥺🥰يتي بطه🥺🫂' },
+        { type: 'img', src: 'mem4.jpg', caption: 'كان اول عيد ميلاد لدودو وانا معاها واقولها فيه كل سنه وانت طيبه يروحييييي🫂' }
+      ],
+      mixDeck: [
+        { type: 'img', src: 'tiktok1.jpg', caption: 'هنا اول مره عملت تيك توك في حياتي وكان لاميرتي🥺🥰🫂' },
+        { type: 'video', src: 'vid1.mp4', caption: '' },
+        { type: 'video', src: 'vid2.mp4', caption: '' },
+        { type: 'img', src: 'tiktok2.jpg', caption: '' }
+      ],
+      herDeck: [
+        { type: 'img', src: 'her1.jpg', caption: 'ديه روح قلبي 🍓❤️' },
+        { type: 'img', src: 'her2.jpg', caption: 'عمري كله 🫂🫂' },
+        { type: 'img', src: 'her3.jpg', caption: 'ملاكي وعيوني 🥺🥰' },
+        { type: 'img', src: 'her4.jpg', caption: 'بطتي ي ناس بطتي 🥰' },
+        { type: 'img', src: 'her5.jpg', caption: 'بعشقك امككككك🫂🫂🫂🫂' }
+      ]
+    };
+
+    const deckState = {};
+
+    function renderDeck(deckId) {
+      const container = document.getElementById(deckId);
+      const items = decksData[deckId];
+      const mainSong = document.getElementById('mainSong');
+      deckState[deckId] = 0;
+      container.innerHTML = '';
+
+      items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'deck-card';
+        card.dataset.index = idx;
+
+        const mediaHtml = item.type === 'video'
+          ? `<video class="managed-video" src="${item.src}" controls playsinline></video>`
+          : `<img src="${item.src}" alt="" draggable="false" />`;
+
+        card.innerHTML = `
+          <div class="deck-media-wrap">${mediaHtml}</div>
+          ${item.caption ? `<div class="deck-caption">${item.caption}</div>` : ''}
+        `;
+
+        if (item.type === 'video') {
+          bindVideoAudioControl(card.querySelector('video'), mainSong);
+        }
+
+        let startX = 0;
+        let isDragging = false;
+        card.addEventListener('pointerdown', (e) => {
+          if (e.target.tagName === 'VIDEO') return;
+          startX = e.clientX;
+          isDragging = true;
+        });
+        card.addEventListener('pointerup', (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (Math.abs(e.clientX - startX) > 45) {
+            nextCard(deckId);
+          }
+        });
+
+        container.appendChild(card);
+      });
+
+      layoutDeck(deckId);
+    }
+
+    function layoutDeck(deckId) {
+      const container = document.getElementById(deckId);
+      const cards = Array.from(container.querySelectorAll('.deck-card'));
+      const total = cards.length;
+      const activeIdx = deckState[deckId];
+
+      cards.forEach((card, i) => {
+        const pos = (i - activeIdx + total) % total;
+        card.style.zIndex = total - pos;
+        if (pos === 0) {
+          card.style.transform = 'translateX(0) rotate(0deg) scale(1)';
+          card.style.opacity = '1';
+        } else {
+          const offset = Math.min(pos, 3);
+          card.style.transform = `translateX(${offset * 10}px) translateY(${offset * 6}px) rotate(${offset * 2.5}deg) scale(${1 - offset * 0.04})`;
+          card.style.opacity = pos > 3 ? '0' : '0.88';
+        }
+      });
+    }
+
+    function nextCard(deckId) {
+      const total = decksData[deckId].length;
+      deckState[deckId] = (deckState[deckId] + 1) % total;
+      layoutDeck(deckId);
+    }
+
+    Object.keys(decksData).forEach(renderDeck);
+
+    // ربط الفيديو الختامي بإيقاف وتشغيل الأغنية
+    document.querySelectorAll('.managed-video').forEach(v => {
+      bindVideoAudioControl(v, document.getElementById('mainSong'));
+    });
+  </script>
+</body>
+</html>
